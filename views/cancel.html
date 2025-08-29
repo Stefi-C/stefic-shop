@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pagamento annullato | MyShop</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <!-- Navbar -->
+  <div id="navbar"></div>
+
+  <main class="cancel-page">
+    <div class="cancel-box">
+      <h1>❌ Pagamento annullato</h1>
+      <p>Sembra che tu abbia annullato il pagamento.<br>
+      Puoi tornare al carrello per completare l'ordine in un secondo momento.</p>
+
+      <div class="cancel-actions">
+        <button onclick="window.location.href='/cart'">🛒 Torna al Carrello</button>
+        <button onclick="window.location.href='/'">🏠 Torna alla Home</button>
+      </div>
+    </div>
+  </main>
+
+   <footer>
+  </footer>
+
+  <script src="https://js.stripe.com/v3/"></script>
+  <script defer src="/js/common.js"></script>
+</body>
+</html>

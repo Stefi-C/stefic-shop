@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin | MyShop</title>
+  <link rel="stylesheet" href="/css/style.css">  
+</head>
+<body>
+
+  <!-- 🔝 Navbar dinamica -->
+  <div id="navbar"></div>
+
+  <main class="admin-page" aria-label="Area Amministratore">
+    <h1>🔧 Pannello Admin</h1>
+
+    <!-- 👤 Tab di gestione -->
+    <div class="admin-tabs">
+      <button data-tab="prodotti" class="active">📦 Prodotti</button>
+      <button data-tab="ordini">📑 Ordini</button>
+      <button data-tab="utenti">👥 Utenti</button>
+    </div>
+
+    <!-- 📦 Sezione Prodotti -->
+    <section id="tab-prodotti" class="admin-tab-content active">
+      <h2>Gestione Prodotti</h2>
+      <button class="admin-btn" id="aggiungiProdotto">➕ Aggiungi Nuovo Prodotto</button>
+      <div id="elencoProdotti" class="admin-list"></div>
+    </section>
+
+    <!-- 📑 Sezione Ordini -->
+   <section id="tab-ordini" class="admin-tab-content">
+  <h2>Ordini Ricevuti</h2>
+
+  <!-- 🔍 Filtri stato -->
+  <div class="orders-filters">
+    <button data-filter="tutti" class="active">Tutti</button>
+    <button data-filter="accettato">Accettati</button>
+    <button data-filter="in_corso">In corso</button>
+    <button data-filter="spedito">Spediti</button>
+    <button data-filter="acquistato">Consegnati</button>
+    
+  </div>
+
+  <div id="elencoOrdini" class="admin-list"></div>
+</section>
+
+    <!-- 👥 Sezione Utenti -->
+    <section id="tab-utenti" class="admin-tab-content">
+      <h2>Gestione Utenti</h2>
+      <div id="elencoUtenti" class="admin-list"></div>
+    </section>
+  </main>
+
+  <footer></footer>
+
+  <script src="https://js.stripe.com/v3/"></script>
+  <script defer src="/js/common.js"></script>
+</body>
+</html>

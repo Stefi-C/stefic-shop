@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout | MyShop</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="https://js.stripe.com/v3/"></script>
+  <script defer src="/js/common.js"></script>
+</head>
+<body>
+  <div id="navbar"></div>
+
+  <main class="checkout-page">
+    <h1>🛒 Checkout</h1>
+
+    <!-- ✅ Indirizzo salvato -->
+    <div id="indirizzoSalvato" class="box-indirizzo-salvato" style="display: none;">
+      <h3>📦 Ordine sarà spedito a:</h3>
+      <p id="testoIndirizzoSalvato"></p>
+      <button id="eliminaIndirizzoSalvato" class="delete-btn">❌ Elimina indirizzo</button>
+    </div>
+
+    <!-- 🔘 Checkbox per nuovo indirizzo -->
+    <div class="sezione-altro-indirizzo">
+      <label>
+        <input type="checkbox" id="usaAltroIndirizzo">
+        Spedisci a un altro indirizzo
+      </label>
+    </div>
+
+    <!-- 📝 Form Spedizione -->
+    <section class="checkout-form" id="formIndirizzo">
+      <h2>Informazioni di spedizione</h2>
+      <form id="checkoutForm">
+        <label for="nomeCompleto">Nome completo:</label>
+        <input type="text" id="nomeCompleto" required>
+
+        <label for="indirizzo">Indirizzo:</label>
+        <input type="text" id="indirizzo" required>
+
+        <label for="citta">Città:</label>
+        <input type="text" id="citta" required>
+
+        <label for="cap">Codice postale:</label>
+        <input type="text" id="cap" required>
+
+        <label for="nazione">Zona:</label>
+        <select id="nazione" required>
+          <option value="rostock">Rostock</option>
+          <option value="germania">Germania (altre città)</option>
+          <option value="estero">Fuori dalla Germania</option>
+        </select>
+
+        <button type="button" id="salvaIndirizzoBtn">💾 Salva indirizzo</button>
+      </form>
+    </section>
+
+    <!-- 💰 Riepilogo Ordine -->
+    <section class="checkout-riepilogo">
+      <h2>Riepilogo ordine</h2>
+      <div id="riepilogoProdotti"></div>
+      <p><strong>Spedizione:</strong> € <span id="costoSpedizione">0.00</span></p>
+      <p><strong>Totale:</strong> € <span id="totaleOrdine">0.00</span></p>
+      <button id="btnProcediPagamento">Procedi al pagamento</button>
+    </section>
+  </main>
+
+   <footer>
+  </footer>
+</body>
+</html>

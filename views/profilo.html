@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Benutzerprofil | MyShop</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <script src="https://js.stripe.com/v3/"></script>
+  <script defer src="/js/common.js"></script>
+</head>
+<body>
+  <!-- 🔝 Navbar -->
+  <div id="navbar"></div>
+
+  <!-- 🔹 Profil-Bereich -->
+  <main class="profilo-page">
+    <h1>👤 Dein Profil</h1>
+
+    <div id="profiloInfo" class="profilo-info">
+      <p><strong>Name:</strong> <span id="nomeUtente">-</span></p>
+      <p><strong>E-Mail:</strong> <span id="emailUtente">-</span></p>
+      <button id="logoutBtn">🚪 Abmelden</button>
+    </div>
+
+    <!-- 📦 Bestellungen -->
+    <div class="ordini-section">
+      <div class="ordini-header">
+        <h2>Meine Bestellungen</h2>
+        <a href="#" id="vediTuttiOrdini">Alle anzeigen</a>
+      </div>
+
+      <!-- 🔘 Filter nach Status (allineati al DB) -->
+      <div class="ordini-categorie" id="ordiniFiltri">
+        <button class="categoria-btn" data-stato="tutti">🗂️ <span>Alle</span></button>
+        <button class="categoria-btn" data-stato="accettato">✅ <span>Angenommen</span></button>
+        <button class="categoria-btn" data-stato="in_corso">📥 <span>In Bearbeitung</span></button>
+        <button class="categoria-btn" data-stato="spedito">🚚 <span>Versendet</span></button>
+        <button class="categoria-btn" data-stato="acquistato">📦 <span>Zugestellt</span></button>
+        <button class="categoria-btn" data-stato="rifiutato">⛔ <span>Abgelehnt</span></button>
+      </div>
+
+      <!-- 📃 Liste -->
+      <div id="listaOrdini" class="ordini-lista">
+        <p>Keine Bestellungen gefunden.</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- 🔻 Footer -->
+  <footer></footer>
+
+  <!-- 🔹 Script SOLO per questa pagina -->
+ <script>
+document.addEventListener("DOMContentLoaded", async () => {
+  // 1) Verifica sessione lato server (fonte di verità)
+  let me;
+  try {
+    const r = await fetch("/api/auth/me", { credentials: "same-origin" });
+    me = await r.json();
+  } catch {
+    me = { authenticated: false };
+  }
+
+  if (!me.authenticated || !me.utente?.email) {
+    window.location.href = "/login";
+    return;
+  }
+
+  // 2) Popola info profilo
+  const utente = me.utente;
+  document.getElementById("nomeUtente").textContent  = utente.nome || "Benutzer";
+  document.getElementById("emailUtente").textContent = utente.email || "N/A";
+
+  // 3) Logout reale + pulizia storage
+  document.getElementById("logoutBtn").addEventListener("click", async () => {
+    try {
+      await fetch("/api/logout", { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" }});
+    } catch {}
+    try {
+      localStorage.removeItem("utente");
+      localStorage.removeItem("wishlist");
+      localStorage.removeItem("cart");
+      localStorage.removeItem("checkoutData");
+      sessionStorage.clear();
+    } catch {}
+    if (typeof window.mostraToast === "function") mostraToast("👋 Abmeldung erfolgreich");
+    setTimeout(() => window.location.href = "/", 600);
+  });
+
+  // 4) Carica ordini dal server
+  const listaOrdini = document.getElementById("listaOrdini");
+  const filtriBox   = document.querySelector(".ordini-categorie"); // ← classe esistente nell'HTML
+  let ordiniCache   = [];
+
+  async function caricaOrdini() {
+    listaOrdini.innerHTML = "<p>⏳ Lade Bestellungen…</p>";
+    try {
+      const res = await fetch(`/api/ordini/${encodeURIComponent(utente.email)}`, { credentials: "same-origin" });
+      if (!res.ok) throw new Error();
+      ordiniCache = await res.json();
+      renderOrdini("tutti");
+    } catch {
+      listaOrdini.innerHTML = "<p>❌ Fehler beim Laden der Bestellungen.</p>";
+    }
+  }
+
+  function badgeStato(st) {
+    const map = {
+      accettato:  "badge accettato",
+      in_corso:   "badge incorso",
+      spedito:    "badge spedito",
+      acquistato: "badge acquistato",
+      rifiutato:  "badge rifiutato"
+    };
+    const label = {
+      accettato:  "Angenommen",
+      in_corso:   "In Bearbeitung",
+      spedito:    "Versendet",
+      acquistato: "Zugestellt",
+      rifiutato:  "Abgelehnt"
+    };
+    return `<span class="${map[st] || "badge"}">${label[st] || st}</span>`;
+  }
+
+  function renderOrdini(filtro = "tutti") {
+    listaOrdini.innerHTML = "";
+    let dati = Array.isArray(ordiniCache) ? [...ordiniCache] : [];
+
+    // Ordina dal più recente
+    dati.sort((a,b) => {
+      const ta = new Date(a.createdAt || a.data || 0).getTime();
+      const tb = new Date(b.createdAt || b.data || 0).getTime();
+      return tb - ta;
+    });
+
+    if (filtro !== "tutti") {
+      dati = dati.filter(o => (o.stato || "") === filtro);
+    }
+
+    if (dati.length === 0) {
+      listaOrdini.innerHTML = "<p>Keine Bestellungen gefunden.</p>";
+      return;
+    }
+
+    dati.forEach(o => {
+      const when   = new Date(o.createdAt || o.data || Date.now()).toLocaleString();
+      const totale = (Number(o.totale) || 0).toFixed(2);
+      const righe  = (o.prodotti || []).map(p => `
+        <li>
+          ${p.nome} ${p.taglia ? `(${p.taglia})` : ""} × ${p.quantita || 1}
+          – € ${(Number(p.prezzo)||0).toFixed(2)}
+        </li>
+      `).join("");
+
+      const canConfirm = (o.stato === "spedito");
+
+      const item = document.createElement("div");
+      item.className = "ordine-item";
+      item.innerHTML = `
+        <div class="ordine-head">
+          <h4>Bestellung #${String(o._id || "").slice(-8)}</h4>
+          <div class="ordine-meta">
+            <span>${when}</span>
+            ${badgeStato(o.stato || "accettato")}
+          </div>
+        </div>
+        <div class="ordine-body">
+          <ul class="ordine-prodotti">${righe}</ul>
+          <p class="ordine-totale"><strong>Gesamt:</strong> € ${totale}</p>
+          ${canConfirm ? `<button class="btn-conferma" data-id="${o._id}">📬 Empfang bestätigen</button>` : ""}
+        </div>
+      `;
+      listaOrdini.appendChild(item);
+    });
+
+    // Listener per i bottoni di conferma ricezione
+    listaOrdini.querySelectorAll(".btn-conferma").forEach(btn => {
+      btn.addEventListener("click", async () => {
+        const id = btn.dataset.id;
+        btn.disabled = true;
+        try {
+          const r = await fetch(`/api/ordini/${encodeURIComponent(id)}/conferma-ricezione`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            credentials: "same-origin"
+          });
+          if (!r.ok) throw new Error();
+          if (typeof window.mostraToast === "function") mostraToast("📬 Empfang bestätigt!");
+          caricaOrdini(); // ricarica la lista con lo stato aggiornato
+        } catch (e) {
+          btn.disabled = false;
+          if (typeof window.mostraToast === "function") mostraToast("❌ Fehler bei der Bestätigung");
+        }
+      });
+    });
+  }
+
+  // Filtri
+  if (filtriBox) {
+    filtriBox.querySelectorAll(".categoria-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        filtriBox.querySelectorAll(".categoria-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderOrdini(btn.dataset.stato);
+      });
+    });
+  }
+
+  const linkTutti = document.getElementById("vediTuttiOrdini");
+  if (linkTutti) {
+    linkTutti.addEventListener("click", (e) => {
+      e.preventDefault();
+      if (filtriBox) filtriBox.querySelectorAll(".categoria-btn").forEach(b => b.classList.remove("active"));
+      renderOrdini("tutti");
+    });
+  }
+
+  // go!
+  caricaOrdini();
+});
+</script>
+</body>
+</html>

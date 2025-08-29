@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Login</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="https://js.stripe.com/v3/"></script>
+  <script defer src="/js/common.js"></script>
+</head>
+<body>
+  <div id="navbar"></div>
+
+  <main class="login-container">
+    <h2 id="formTitle">Login</h2>
+    <form id="loginForm" data-mode="login">
+      <label for="username">E-Mail</label>
+      <input type="text" id="username" required>
+
+      <label for="password">Passwort</label>
+      <input type="password" id="password" required>
+
+      <button type="submit">Einloggen</button>
+    </form>
+    <p><a href="/register" id="toggleRegister">Noch kein Konto? Registrieren</a></p>
+  </main>
+
+  <footer></footer>
+</body>
+</html>

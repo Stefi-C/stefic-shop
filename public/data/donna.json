@@ -1,0 +1,182 @@
+[
+  {
+    "id": 101,
+    "nome": "Vestito estivo",
+    "prezzo": 49.99,
+    "immagine": "/images/donna1.jpg",
+    "taglie": ["XS", "S", "M", "L"],
+    "categoria": "Kleider",
+    "descrizione": "Vestito leggero e fresco, perfetto per le giornate estive."
+  },
+  {
+    "id": 102,
+    "nome": "Top floreale",
+    "prezzo": 29.90,
+    "immagine": "/images/donna2.jpg",
+    "taglie": ["S", "M", "L"],
+    "categoria": "Tops",
+    "descrizione": "Top con stampa floreale, ideale per un look casual e femminile."
+  },
+  {
+    "id": 103,
+    "nome": "Pantalone palazzo",
+    "prezzo": 59.90,
+    "immagine": "/images/donna3.jpg",
+    "taglie": ["S", "M", "L", "XL"],
+    "categoria": "Hosen",
+    "descrizione": "Pantalone a gamba larga per comfort e stile senza compromessi."
+  },
+  {
+    "id": 104,
+    "nome": "Giacca corta",
+    "prezzo": 89.00,
+    "immagine": "/images/donna4.jpg",
+    "taglie": ["M", "L"],
+    "categoria": "Jacken",
+    "descrizione": "Giacca elegante corta, adatta a completare ogni outfit."
+  },
+  {
+    "id": 105,
+    "nome": "Gonna a pieghe",
+    "prezzo": 39.99,
+    "immagine": "/images/donna5.jpg",
+    "taglie": ["S", "M"],
+    "categoria": "Röcke",
+    "descrizione": "Gonna leggera a pieghe, dal taglio classico e versatile."
+  },
+  {
+    "id": 106,
+    "nome": "Maglia in cachemire",
+    "prezzo": 69.00,
+    "immagine": "/images/donna6.jpg",
+    "taglie": ["M", "L", "XL"],
+    "categoria": "Tops",
+    "descrizione": "Maglia morbida in pregiato cachemire per un tocco di lusso."
+  },
+  {
+    "id": 107,
+    "nome": "Cappotto elegante",
+    "prezzo": 129.99,
+    "immagine": "/images/donna7.jpg",
+    "taglie": ["S", "M", "L"],
+    "categoria": "Jacken",
+    "descrizione": "Cappotto lungo elegante, ideale per look sofisticati invernali."
+  },
+  {
+    "id": 108,
+    "nome": "Camicia oversize",
+    "prezzo": 44.90,
+    "immagine": "/images/donna8.jpg",
+    "taglie": ["M", "L"],
+    "categoria": "Blusen",
+    "descrizione": "Camicia dallo stile oversize, perfetta per outfit moderni e casual."
+  },
+  {
+    "id": 109,
+    "nome": "Tuta intera",
+    "prezzo": 69.50,
+    "immagine": "/images/donna9.jpg",
+    "taglie": ["S", "M", "L"],
+    "categoria": "Tops",
+    "descrizione": "Tuta elegante e comoda, adatta sia al giorno che alla sera."
+  },
+  {
+    "id": 110,
+    "nome": "Scarpe con tacco",
+    "prezzo": 79.00,
+    "immagine": "/images/donna10.jpg",
+    "taglie": ["36", "37", "38", "39", "40"],
+    "categoria": "Tops",
+    "descrizione": "Scarpe eleganti con tacco, ideali per serate o eventi speciali."
+  },
+  {
+    "id": 111,
+    "nome": "T-shirt basic",
+    "prezzo": 19.99,
+    "immagine": "/images/donna11.jpg",
+    "taglie": ["XS", "S", "M", "L"],
+    "categoria": "T-Shirts",
+    "descrizione": "Maglietta semplice, ottima per un look minimal e quotidiano."
+  },
+  {
+    "id": 112,
+    "nome": "Jeans skinny",
+    "prezzo": 59.99,
+    "immagine": "/images/donna12.jpg",
+    "taglie": ["S", "M", "L", "XL"],
+    "categoria": "Hosen",
+    "descrizione": "Jeans skinny aderenti che valorizzano la silhouette femminile."
+  },
+  {
+    "id": 113,
+    "nome": "Cardigan lungo",
+    "prezzo": 74.00,
+    "immagine": "/images/donna13.jpg",
+    "taglie": ["M", "L"],
+    "categoria": "Tops",
+    "descrizione": "Cardigan in maglia morbida, ideale per le giornate più fresche."
+  },
+  {
+    "id": 114,
+    "nome": "Vestito elegante",
+    "prezzo": 99.90,
+    "immagine": "/images/donna14.jpg",
+    "taglie": ["S", "M", "L"],
+    "categoria": "Kleider",
+    "descrizione": "Vestito lungo elegante, perfetto per serate e occasioni speciali."
+  },
+  {
+    "id": 115,
+    "nome": "Blusa leggera",
+    "prezzo": 34.50,
+    "immagine": "/images/donna15.jpg",
+    "taglie": ["S", "M", "L"],
+    "categoria": "Blusen",
+    "descrizione": "Blusa morbida in tessuto traspirante, adatta a qualsiasi stagione."
+  },
+  {
+    "id": 116,
+    "nome": "Shorts estivi",
+    "prezzo": 24.90,
+    "immagine": "/images/donna16.jpg",
+    "taglie": ["S", "M"],
+    "categoria": "Shorts",
+    "descrizione": "Shorts freschi e leggeri per le giornate calde."
+  },
+  {
+    "id": 117,
+    "nome": "Piumino leggero",
+    "prezzo": 89.99,
+    "immagine": "/images/donna17.jpg",
+    "taglie": ["M", "L"],
+    "categoria": "Jacken",
+    "descrizione": "Piumino pratico e leggero, ottimo per la mezza stagione."
+  },
+  {
+    "id": 118,
+    "nome": "Scarpe da ginnastica",
+    "prezzo": 59.00,
+    "immagine": "/images/donna18.jpg",
+    "taglie": ["36", "37", "38", "39"],
+    "categoria": "Tops",
+    "descrizione": "Scarpe sportive comode, adatte a un look casual o sportivo."
+  },
+  {
+    "id": 119,
+    "nome": "Tuta sportiva",
+    "prezzo": 65.00,
+    "immagine": "/images/donna19.jpg",
+    "taglie": ["S", "M", "L", "XL"],
+    "categoria": "Tops",
+    "descrizione": "Completo sportivo comodo per l'allenamento o il tempo libero."
+  },
+  {
+    "id": 120,
+    "nome": "Zaino fashion",
+    "prezzo": 45.00,
+    "immagine": "/images/donna20.jpg",
+    "taglie": ["Taglia unica"],
+    "categoria": "Tops",
+    "descrizione": "Zaino alla moda, perfetto per completare i tuoi outfit quotidiani."
+  }
+]

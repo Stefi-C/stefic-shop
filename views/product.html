@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Produktansicht bei MyShop – Italienische Mode mit Stil">
+  <title>Produktansicht | MyShop</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+  <!-- 🔝 Navbar -->
+  <div id="navbar"></div>
+
+  <main class="product-page" aria-label="Produktdetails">
+    <div class="product-image" id="productImage" role="img" aria-label="Produktbild"></div>
+
+    <div class="product-details">
+      <h1 id="productName">Produktname</h1>
+      <p class="price" id="productPrice">€ 00.00</p>
+
+      <label for="taglia">Größe:</label>
+      <select id="taglia" aria-label="Größe wählen">
+        <option disabled selected>Wähle eine Größe</option>
+      </select>
+
+      <div class="actions">
+        <button class="btn" id="btnCarrello" aria-label="Zum Warenkorb hinzufügen">🛒 In den Warenkorb</button>
+        <button class="btn" id="btnWishlist" aria-label="Zur Wunschliste hinzufügen">❤️ Zur Wunschliste</button>
+      </div>
+
+      <!-- 📏 Größenhilfe -->
+      <button class="btn popup-btn" id="btnGuida" aria-haspopup="dialog" aria-controls="popupGuida">📏 Größenhilfe</button>
+
+      <aside class="popup" id="popupGuida" role="dialog" aria-modal="true" aria-labelledby="popupTitle" hidden>
+        <div class="popup-content">
+          <button class="close" id="closePopup" aria-label="Popup schließen">&times;</button>
+          <h3 id="popupTitle">Größentabelle (IT)</h3>
+          <p>S: 38 &nbsp;/&nbsp; M: 40 &nbsp;/&nbsp; L: 42 &nbsp;/&nbsp; XL: 44</p>
+        </div>
+      </aside>
+
+      <!-- ⭐ Bewertungen -->
+      <section class="reviews" aria-label="Produktbewertungen">
+       <h2>Bewertungen</h2>
+<div id="valutazioniContainer">
+  <p>Loading...</p>
+</div>
+      </section>
+    </div>
+  </main>
+
+  <!-- 🔻 Footer -->
+  <footer>
+  </footer>
+
+  <!-- 📜 Scripts -->
+  <script src="https://js.stripe.com/v3/"></script>
+  <script defer src="/js/common.js"></script>
+
+</body>
+</html>

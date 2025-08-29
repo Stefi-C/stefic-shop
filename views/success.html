@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pagamento riuscito | MyShop</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <!-- Navbar -->
+  <div id="navbar"></div>
+
+<main class="success-page">
+  <div class="success-box">
+    <h1>✅ Zahlung abgeschlossen!</h1>
+    <p>Vielen Dank für deinen Einkauf bei <strong>MyShop</strong>.<br>
+    Du erhältst eine Bestätigungs-E-Mail mit den Details deiner Bestellung.</p>
+
+    <!-- ✅ Versandadresse -->
+    <div class="box-indirizzo-salvato" style="margin-top: 2rem;">
+      <h3>📬 Versand an:</h3>
+      <p id="recapSpedizione"></p>
+    </div>
+
+    <!-- ✅ Bestellübersicht -->
+    <div class="box-riepilogo-ordine" style="margin-top: 2rem;">
+      <h3>🧾 Bestellübersicht:</h3>
+      <ul id="listaOrdine"></ul>
+    </div>
+
+    <!-- Aktionsbuttons -->
+    <div class="success-actions">
+      <button onclick="window.location.href='/'">🏠 Zur Startseite</button>
+      <button onclick="window.location.href='/profilo'">📦 Zu deinen Bestellungen</button>
+    </div>
+  </div>
+</main>
+   <footer>
+  </footer>
+
+  <script src="https://js.stripe.com/v3/"></script>
+  <script defer src="/js/common.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const datiSpedizione = JSON.parse(localStorage.getItem("checkoutData"));
+      const ordini = JSON.parse(localStorage.getItem("ordini")) || [];
+
+      // 🧼 Pulisce il carrello
+      localStorage.removeItem("cart");
+
+      // 📬 Mostra l'indirizzo di spedizione
+      if (datiSpedizione) {
+        const { nome, indirizzo, citta, cap, nazione } = datiSpedizione;
+        document.getElementById("recapSpedizione").innerText =
+          `${nome}, ${indirizzo}, ${cap} ${citta}, ${nazione}`;
+      }
+
+      // 🧾 Mostra gli ultimi prodotti acquistati (quelli con stato in_corso)
+      const ordineCorrente = ordini.slice(-5).filter(p => p.stato === "in_corso"); // ultimi max 5
+      const lista = document.getElementById("listaOrdine");
+
+      ordineCorrente.forEach(p => {
+        const li = document.createElement("li");
+        li.textContent = `${p.nome} - Taglia ${p.taglia} - € ${p.prezzo.toFixed(2)}`;
+        lista.appendChild(li);
+      });
+    });
+  </script>
+</body>
+</html>

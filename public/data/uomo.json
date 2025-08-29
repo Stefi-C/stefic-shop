@@ -1,0 +1,276 @@
+[
+  {
+    "id": 1,
+    "nome": "Giacca elegante",
+    "prezzo": 79.99,
+    "immagine": "/images/prod1.jpg",
+    "taglie": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "categoria": "Jacken",
+    "descrizione": "Giacca elegante dal taglio moderno, perfetta per occasioni formali."
+  },
+  {
+    "id": 2,
+    "nome": "Pantalone slim",
+    "prezzo": 49.99,
+    "immagine": "/images/prod2.jpg",
+    "taglie": [
+      "S",
+      "M",
+      "L"
+    ],
+    "categoria": "Hosen",
+    "descrizione": "Pantalone slim fit per un look casual ma raffinato."
+  },
+  {
+    "id": 3,
+    "nome": "Camicia bianca",
+    "prezzo": 39.99,
+    "immagine": "/images/prod3.jpg",
+    "taglie": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "categoria": "Hemden",
+    "descrizione": "Classica camicia bianca in cotone, immancabile nel tuo guardaroba."
+  },
+  {
+    "id": 4,
+    "nome": "T-shirt basic",
+    "prezzo": 19.99,
+    "immagine": "/images/prod4.jpg",
+    "taglie": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "categoria": "T-Shirts",
+    "descrizione": "Maglietta basica in cotone, perfetta per tutti i giorni."
+  },
+  {
+    "id": 5,
+    "nome": "Maglione in lana",
+    "prezzo": 59.99,
+    "immagine": "/images/prod5.jpg",
+    "taglie": [
+      "M",
+      "L"
+    ],
+    "categoria": "Tops",
+    "descrizione": "Maglione caldo in lana, ideale per le giornate fredde."
+  },
+  {
+    "id": 6,
+    "nome": "Blazer nero",
+    "prezzo": 99.99,
+    "immagine": "/images/prod6.jpg",
+    "taglie": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "categoria": "Anzüge",
+    "descrizione": "Blazer elegante nero, da indossare con pantaloni coordinati."
+  },
+  {
+    "id": 7,
+    "nome": "Jeans regular",
+    "prezzo": 45,
+    "immagine": "/images/prod7.jpg",
+    "taglie": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "categoria": "Hosen",
+    "descrizione": "Jeans dal taglio regular, comodi e versatili per ogni occasione."
+  },
+  {
+    "id": 8,
+    "nome": "Giubbotto invernale",
+    "prezzo": 120,
+    "immagine": "/images/prod8.jpg",
+    "taglie": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "categoria": "Jacken",
+    "descrizione": "Giubbotto imbottito e caldo per affrontare l'inverno."
+  },
+  {
+    "id": 9,
+    "nome": "Felpa con cappuccio",
+    "prezzo": 39.9,
+    "immagine": "/images/prod9.jpg",
+    "taglie": [
+      "S",
+      "M",
+      "L"
+    ],
+    "categoria": "Tops",
+    "descrizione": "Felpa sportiva con cappuccio, perfetta per il tempo libero."
+  },
+  {
+    "id": 10,
+    "nome": "Cintura in pelle",
+    "prezzo": 25,
+    "immagine": "/images/prod10.jpg",
+    "taglie": [
+      "Taglia unica"
+    ],
+    "categoria": "Accessori",
+    "descrizione": "Cintura classica in pelle nera, adatta a tutti i look."
+  },
+  {
+    "id": 11,
+    "nome": "Polo sportiva",
+    "prezzo": 29.99,
+    "immagine": "/images/prod11.jpg",
+    "taglie": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "categoria": "T-Shirts",
+    "descrizione": "Polo a maniche corte, ideale per uno stile sportivo ed elegante."
+  },
+  {
+    "id": 12,
+    "nome": "Giacca trapuntata",
+    "prezzo": 89.99,
+    "immagine": "/images/prod12.jpg",
+    "taglie": [
+      "L",
+      "XL"
+    ],
+    "categoria": "Jacken",
+    "descrizione": "Giacca leggera trapuntata, perfetta per la mezza stagione."
+  },
+  {
+    "id": 13,
+    "nome": "Scarpe sportive",
+    "prezzo": 69.99,
+    "immagine": "/images/prod13.jpg",
+    "taglie": [
+      "40",
+      "41",
+      "42",
+      "43",
+      "44"
+    ],
+    "categoria": "Accessori",
+    "descrizione": "Scarpe sportive comode, ideali per l'uso quotidiano."
+  },
+  {
+    "id": 14,
+    "nome": "Pantaloncini estivi",
+    "prezzo": 22.5,
+    "immagine": "/images/prod14.jpg",
+    "taglie": [
+      "S",
+      "M",
+      "L"
+    ],
+    "categoria": "Shorts",
+    "descrizione": "Pantaloncini leggeri in cotone per le giornate calde."
+  },
+  {
+    "id": 15,
+    "nome": "Cappotto lungo",
+    "prezzo": 139,
+    "immagine": "/images/prod15.jpg",
+    "taglie": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "categoria": "Jacken",
+    "descrizione": "Cappotto elegante lungo, adatto a look formali invernali."
+  },
+  {
+    "id": 16,
+    "nome": "T-shirt grafica",
+    "prezzo": 24.9,
+    "immagine": "/images/prod16.jpg",
+    "taglie": [
+      "S",
+      "M",
+      "L"
+    ],
+    "categoria": "T-Shirts",
+    "descrizione": "Maglietta con stampa grafica moderna per un outfit casual."
+  },
+  {
+    "id": 17,
+    "nome": "Giacca in pelle",
+    "prezzo": 199.99,
+    "immagine": "/images/prod17.jpg",
+    "taglie": [
+      "M",
+      "L"
+    ],
+    "categoria": "Jacken",
+    "descrizione": "Giacca in vera pelle, intramontabile e sempre di tendenza."
+  },
+  {
+    "id": 18,
+    "nome": "Maglietta oversize",
+    "prezzo": 27.5,
+    "immagine": "/images/prod18.jpg",
+    "taglie": [
+      "L",
+      "XL"
+    ],
+    "categoria": "T-Shirts",
+    "descrizione": "Maglietta oversize morbida, ideale per look streetwear."
+  },
+  {
+    "id": 19,
+    "nome": "Pantalone elegante",
+    "prezzo": 54.99,
+    "immagine": "/images/prod19.jpg",
+    "taglie": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "categoria": "Hosen",
+    "descrizione": "Pantalone elegante da abbinare a camicie o blazer."
+  },
+  {
+    "id": 20,
+    "nome": "Scarpe classiche",
+    "prezzo": 85,
+    "immagine": "/images/prod20.jpg",
+    "taglie": [
+      "40",
+      "41",
+      "42",
+      "43"
+    ],
+    "categoria": "Accessori",
+    "descrizione": "Scarpe in pelle classiche, perfette per cerimonie e ufficio."
+  },
+  {
+    "id": 121,
+    "nome": "felpa basic",
+    "prezzo": 39.9,
+    "immagine": "",
+    "taglie": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  }
+]

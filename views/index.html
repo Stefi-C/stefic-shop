@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Italienische Mode für Männer und Frauen – entdecke die neue Kollektion direkt aus Italien.">
+  <title>MyShop – Italienische Mode</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2&family=Dancing+Script&display=swap" rel="stylesheet" />
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+  <!-- Navbar caricata da common.js -->
+  <div id="navbar"></div>
+
+  <!-- Banner -->
+  <section class="banner">
+    <h2>Benvenuto nello stile Italiano</h2>
+    <p>Entdecke die neue Kollektion direkt aus Italien</p>
+  </section>
+
+  <!-- Caroselli Uomo & Donna -->
+  <section class="carousel-duo">
+
+    <!-- Uomo -->
+    <div class="carousel-box">
+      <div class="carousel-overlay">
+        <button onclick="location.href='/shop-uomo'">Entra nello Shop</button>
+      </div>
+      <div class="carousel-items" role="region" aria-label="Carosello uomo">
+        <img loading="lazy" src="/images/uomo1.jpg" alt="Abbigliamento Uomo 1" />
+        <img loading="lazy" src="/images/uomo2.jpg" alt="Abbigliamento Uomo 2" />
+        <img loading="lazy" src="/images/uomo3.jpg" alt="Abbigliamento Uomo 3" />
+        <img loading="lazy" src="/images/uomo4.jpg" alt="Abbigliamento Uomo 4" />
+      </div>
+    </div>
+
+    <!-- Donna -->
+    <div class="carousel-box">
+      <div class="carousel-overlay">
+        <button onclick="location.href='/shop-donna'">Entra nello Shop</button>
+      </div>
+      <div class="carousel-items" role="region" aria-label="Carosello donna">
+        <img loading="lazy" src="/images/donna1.jpg" alt="Abbigliamento Donna 1" />
+        <img loading="lazy" src="/images/donna2.jpg" alt="Abbigliamento Donna 2" />
+        <img loading="lazy" src="/images/donna3.jpg" alt="Abbigliamento Donna 3" />
+        <img loading="lazy" src="/images/donna4.jpg" alt="Abbigliamento Donna 4" />
+      </div>
+    </div>
+
+  </section>
+
+  <!-- Footer -->
+  <footer>
+  </footer>
+
+  <!-- JavaScript -->
+ <script src="https://js.stripe.com/v3/"></script>
+  <script defer src="/js/common.js"></script>
+<script defer>
+  document.addEventListener("DOMContentLoaded", () => {
+    const carousels = document.querySelectorAll(".carousel-items");
+
+    if (!carousels.length) return;
+
+    carousels.forEach((carousel) => {
+      const images = carousel.querySelectorAll("img");
+      if (images.length === 0) return;
+
+      let index = 0;
+      const total = images.length;
+      const intervalTime = 10000 + Math.random() * 3000;
+
+      setInterval(() => {
+        index = (index + 1) % total;
+        const targetImage = images[index];
+
+        carousel.scrollTo({
+          left: targetImage.offsetLeft,
+          behavior: "smooth",
+        });
+      }, intervalTime);
+    });
+  });
+</script>
+
+</body>
+</html>
