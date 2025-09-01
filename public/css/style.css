@@ -46,7 +46,7 @@ h1, h2, h3, h4 { font-family: 'Dancing Script', cursive; }
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
   background:
     linear-gradient(to right, rgba(244, 182, 194, 0.9), rgba(196, 225, 232, 0.8)),
-    url('/images/banner-strada-italia.png') no-repeat center calc(35% + 3vh) / cover;
+    url('/images/banner-strada-italia2.png') no-repeat center calc(35% + 3vh) / cover;
 }
 .navbar-logo h1 { font-size: 1.8rem; color: #333; margin: 0; line-height: 1; }
 .burger {
@@ -102,7 +102,7 @@ h1, h2, h3, h4 { font-family: 'Dancing Script', cursive; }
 --------------------------------------------------- */
 .banner {
   background: linear-gradient(to top, rgba(244, 182, 194, .8), rgba(255,255,255,.2)),
-              url('/images/banner-strada-italia.png') center / cover no-repeat;
+              url('/images/banner-strada-italia2.png') center / cover no-repeat;
   text-align: center;
   padding: 4rem 1rem 2rem;
   color: #333;
