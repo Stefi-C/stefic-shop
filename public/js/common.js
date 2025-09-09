@@ -244,189 +244,84 @@ function initNavbarAndUI() {
       });
     }
   }
+  
 // ===================================================
-// 🛍️ Shop: caricamento prodotti + Drawer categorie
+// 🛍️ Shop: caricamento prodotti (senza categorie / drawer)
 // ===================================================
 
-// Helper robusto per leggere la categoria del prodotto
-function getProdCategory(p) {
-  if (!p) return "";
-  if (typeof p.categoria === "string") return p.categoria;
-  return (p.category || p.tipo || "").toString();
-}
-
-// Carica e renderizza le card dei prodotti, con filtro opzionale
-window.caricaProdotti = function caricaProdotti(endpoint, containerId, categoria = "Alle") {
+window.caricaProdotti = async function caricaProdotti(endpoint, containerId) {
   const container = document.getElementById(containerId);
   if (!container) return;
 
-  fetch(`/api/${endpoint}`)
-    .then(r => r.json())
-    .then(prodotti => {
-      container.innerHTML = "";
-
-      if (categoria && categoria !== "Alle") {
-        prodotti = prodotti.filter(p => (getProdCategory(p) || "").toLowerCase() === categoria.toLowerCase());
-      }
-
-      if (!Array.isArray(prodotti) || prodotti.length === 0) {
-        container.innerHTML = "<p>Keine Produkte für diese Kategorie gefunden.</p>";
-        return;
-      }
-
-      prodotti.forEach(p => {
-        const pid = p._id || p.id;
-        const prezzoNum = Number(p.prezzo) || 0;
-        const taglieArr = Array.isArray(p.taglie)
-          ? p.taglie
-          : (p.taglie ? String(p.taglie).split(",").map(s => s.trim()).filter(Boolean) : []);
-
-        const card = document.createElement("div");
-        card.className = "card";
-        card.innerHTML = `
-          <img src="${p.immagine}" alt="${p.nome}" class="prodotto-link" style="cursor:pointer">
-          <h3>${p.nome}</h3>
-          <p class="prezzo">€ ${prezzoNum.toFixed(2)}</p>
-          <select id="taglia-${pid}">
-            <option value="">Größe wählen</option>
-            ${taglieArr.map(t => `<option value="${t}">${t}</option>`).join("")}
-          </select>
-          <div class="card-buttons">
-            <button class="wishlist-btn">❤️</button>
-            <button class="cart-btn">🛒</button>
-          </div>
-        `;
-        container.appendChild(card);
-
-        // click immagine → dettaglio prodotto
-        card.querySelector(".prodotto-link").addEventListener("click", () => {
-          window.location.href = `/product?id=${encodeURIComponent(pid)}`;
-        });
-
-        // azioni
-        card.querySelector(".wishlist-btn").addEventListener("click", () => {
-          const taglia = document.getElementById(`taglia-${pid}`).value;
-          if (!taglia) return mostraToast("⚠️ Bitte Größe wählen");
-          aggiungiAWishlist({ ...p, id: pid, prezzo: prezzoNum, taglia });
-        });
-
-        card.querySelector(".cart-btn").addEventListener("click", () => {
-          const taglia = document.getElementById(`taglia-${pid}`).value;
-          if (!taglia) return mostraToast("⚠️ Bitte Größe wählen");
-          aggiungiACarrello({ ...p, id: pid, prezzo: prezzoNum, taglia });
-        });
-      });
-    })
-    .catch(() => {
-      container.innerHTML = "<p>Fehler beim Laden der Produkte.</p>";
-    });
-};
-
-// Drawer categorie laterale (unico modo di filtrare, desktop + mobile)
-window.setupCategorieDrawer = function setupCategorieDrawer() {
-  // evita doppie istanze
-  if (document.querySelector(".cat-toggle")) return;
-
-  // Determina set di categorie per pagina
-  const isUomo  = location.pathname.includes("shop-uomo");
-  const isDonna = location.pathname.includes("shop-donna");
-
-  // Se non siamo in una pagina shop, esci
-  if (!isUomo && !isDonna) return;
-
-  const CATEGORIE = isDonna
-    ? ["Alle","Kleider","Jacken","Röcke","Hosen","T-Shirts","Blusen","Tops"]
-    : ["Alle","Anzüge","Jacken","Hemden","Hosen","Shorts","T-Shirts"];
-
-  // Toggle button (burger "Kategorien")
-  const toggle = document.createElement("button");
-  toggle.className = "cat-toggle";
-  toggle.type = "button";
-  toggle.textContent = "Kategorien";
-  document.body.appendChild(toggle);
-
-  // Drawer a sinistra con i bottoni categoria
-  const drawer = document.createElement("aside");
-  drawer.className = "cat-drawer";
-  drawer.innerHTML = `
-   
-    <div class="categorie-bar">
-      ${CATEGORIE.map(c => `<button type="button" data-categoria="${c}">${c}</button>`).join("")}
-    </div>
-  `;
-  document.body.appendChild(drawer);
-
-  // Usa l'overlay della navbar (se non esiste, crealo)
-  let overlay = document.querySelector(".nav-overlay");
-  if (!overlay) {
-    overlay = document.createElement("div");
-    overlay.className = "nav-overlay";
-    document.body.appendChild(overlay);
+  let prodotti = [];
+  try {
+    const r = await fetch(`/api/${endpoint}`);
+    prodotti = await r.json();
+  } catch {
+    container.innerHTML = "<p>Fehler beim Laden der Produkte.</p>";
+    return;
   }
 
-  // utilità apertura/chiusura
-  const open = () => {
-    drawer.classList.add("active");
-    overlay.classList.add("active");
-    toggle.classList.add("open");    // la X la gestisce il CSS .cat-toggle.open::before
-    document.documentElement.classList.add("no-scroll");
-  };
-  const close = () => {
-    drawer.classList.remove("active");
-    overlay.classList.remove("active");
-    toggle.classList.remove("open");
-    document.documentElement.classList.remove("no-scroll");
-  };
+  container.innerHTML = "";
+  if (!Array.isArray(prodotti) || prodotti.length === 0) {
+    container.innerHTML = "<p>Keine Produkte gefunden.</p>";
+    return;
+  }
 
-  toggle.addEventListener("click", () => {
-    if (drawer.classList.contains("active")) close(); else open();
-  });
-  overlay.addEventListener("click", close);
+  for (const p of prodotti) {
+    const pid = p._id || p.id;
+    const prezzoNum = Number(p.prezzo) || 0;
+    const taglieArr = Array.isArray(p.taglie)
+      ? p.taglie
+      : (p.taglie ? String(p.taglie).split(",").map(s => s.trim()).filter(Boolean) : []);
 
-  // click su una categoria → filtra, chiudi e scroll top
-  drawer.querySelectorAll(".categorie-bar button").forEach(btn => {
-    btn.addEventListener("click", () => {
-      const cat = btn.dataset.categoria;
-      if (isUomo) {
-        caricaProdotti("uomo", "prodottiUomo", cat);
-      } else if (isDonna) {
-        caricaProdotti("donna", "prodottiDonna", cat);
-      }
-      close();
-      window.scrollTo({ top: 0, behavior: "smooth" });
+    const card = document.createElement("div");
+    card.className = "card";
+    card.innerHTML = `
+      <img src="${p.immagine}" alt="${p.nome}" class="prodotto-link" style="cursor:pointer">
+      <h3>${p.nome}</h3>
+      <p class="prezzo">€ ${prezzoNum.toFixed(2)}</p>
+      <select id="taglia-${pid}">
+        <option value="">Größe wählen</option>
+        ${taglieArr.map(t => `<option value="${t}">${t}</option>`).join("")}
+      </select>
+      <div class="card-buttons">
+        <button class="wishlist-btn">❤️</button>
+        <button class="cart-btn">🛒</button>
+      </div>
+    `;
+    container.appendChild(card);
+
+    // → dettaglio prodotto
+    card.querySelector(".prodotto-link").addEventListener("click", () => {
+      window.location.href = `/product?id=${encodeURIComponent(pid)}`;
     });
-  });
-  // Chiudi cliccando fuori dal drawer (qualunque punto della pagina)
-function onOutsideClick(e) {
-  // se il drawer non è aperto, ignora
-  if (!drawer.classList.contains("active")) return;
-  // se il click è dentro al drawer o sul bottone toggle, non chiudere
-  if (drawer.contains(e.target) || toggle.contains(e.target)) return;
-  close();
-}
 
-// cattura click/touch ovunque nella pagina
-document.addEventListener("click", onOutsideClick, true);
-document.addEventListener("touchstart", onOutsideClick, true);
+    // → wishlist
+    card.querySelector(".wishlist-btn").addEventListener("click", () => {
+      const taglia = document.getElementById(`taglia-${pid}`).value;
+      if (!taglia) return (typeof mostraToast === "function" ? mostraToast("⚠️ Bitte Größe wählen") : null);
+      aggiungiAWishlist({ ...p, id: pid, prezzo: prezzoNum, taglia });
+    });
 
-// opzionale: ESC chiude
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && drawer.classList.contains("active")) close();
-});
-
-// evita che i click dentro il drawer “escano” e lo chiudano
-drawer.addEventListener("click", (e) => e.stopPropagation(), true);
+    // → carrello
+    card.querySelector(".cart-btn").addEventListener("click", () => {
+      const taglia = document.getElementById(`taglia-${pid}`).value;
+      if (!taglia) return (typeof mostraToast === "function" ? mostraToast("⚠️ Bitte Größe wählen") : null);
+      aggiungiACarrello({ ...p, id: pid, prezzo: prezzoNum, taglia });
+    });
+  }
 };
 
-// Inizializzazioni per le pagine shop (chiama SOLO qui, NON dentro initNavbarAndUI)
-if (window.location.pathname.includes("shop-uomo")) {
-  caricaProdotti("uomo", "prodottiUomo", "Alle");
-  setupCategorieDrawer();
-}
-if (window.location.pathname.includes("shop-donna")) {
-  caricaProdotti("donna", "prodottiDonna", "Alle");
-  setupCategorieDrawer();
-}
+// Bootstrap SOLO sulle pagine shop (uomo/donna)
+(function initShop() {
+  const path = window.location.pathname;
+  if (path.includes("shop-uomo")) {
+    caricaProdotti("uomo", "prodottiUomo");
+  } else if (path.includes("shop-donna")) {
+    caricaProdotti("donna", "prodottiDonna");
+  }
+})();
   // ===================================================
   // 🧾 Pagina prodotto singolo
   // ===================================================

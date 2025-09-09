@@ -461,3 +461,21 @@ footer {
 .footer-col ul li a { color:#444; }
 .footer-col ul li a:hover { color: var(--azzurro); }
 .footer-copy { text-align:center; margin-top:2rem; font-size:.8rem; color:#777; }
+
+
+/* ---------------------------------------------------
+  barra di ricerca shop (in alto, sopra griglia prodotti)
+--------------------------------------------------- */
+.shop-search { margin-bottom: 12px; }
+.shop-search input {
+  width: 100%;
+  padding: .55rem .75rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: .95rem;
+}
+.shop-search input:focus {
+  border-color: var(--azzurro);
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(132,196,204,.3);
+}

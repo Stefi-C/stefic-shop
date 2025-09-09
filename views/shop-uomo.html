@@ -5,18 +5,115 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>MyShop – Herren</title>
   <link rel="stylesheet" href="/css/style.css" />
+  <style>
+    .shop-layout{display:grid;grid-template-columns:220px 1fr;gap:16px;align-items:start;margin-top:16px}
+    .shop-sidebar{background:var(--bianco-sporco);border:1px solid #ddd;border-radius:10px;padding:12px;box-shadow:0 2px 8px rgba(0,0,0,.05);position:sticky;top:116px}
+    .shop-sidebar h3{margin:4px 0 10px;color:#333;font-size:1.1rem}
+    .cat-list{display:flex;flex-direction:column;gap:.5rem}
+    .cat-btn{width:100%;text-align:left;background:var(--azzurro);color:#fff;padding:.55rem .75rem;border-radius:8px;font-weight:700;border:0;cursor:pointer}
+    .cat-btn:hover{background:var(--rosa);color:#333}
+    .cat-btn.active{outline:2px solid rgba(0,0,0,.15);outline-offset:2px}
+    /* 🔍 barra ricerca */
+    .shop-search{margin-bottom:12px}
+    .shop-search input{width:100%;padding:.55rem .75rem;border:1px solid #ccc;border-radius:8px;font-size:.95rem}
+    .shop-search input:focus{border-color:var(--azzurro);outline:none;box-shadow:0 0 0 2px rgba(132,196,204,.3)}
+    @media (max-width: 900px){
+      .shop-layout{grid-template-columns:1fr}
+      .shop-sidebar{position:static}
+      .cat-list{flex-wrap:wrap;flex-direction:row}
+      .cat-btn{flex:1 1 calc(50% - .5rem)}
+    }
+  </style>
 </head>
 <body>
   <div id="navbar"></div>
 
-  <!-- NIENTE categorie inline: drawer gestito da common.js -->
   <main class="container" aria-label="Herren">
-    <div id="prodottiUomo" class="prodotti-container"></div>
+    <div class="shop-layout">
+      <aside class="shop-sidebar" aria-label="Kategorien">
+        <div class="shop-search">
+          <input type="text" id="searchUomo" placeholder="🔍 Suche Produkte..." />
+        </div>
+        <h3>Kategorien</h3>
+        <div class="cat-list" id="catListUomo">
+          <button class="cat-btn active" data-cat="Alle">Alle</button>
+          <button class="cat-btn" data-cat="Anzüge">Anzüge</button>
+          <button class="cat-btn" data-cat="Jacken">Jacken</button>
+          <button class="cat-btn" data-cat="Hemden">Hemden</button>
+          <button class="cat-btn" data-cat="Hosen">Hosen</button>
+          <button class="cat-btn" data-cat="Shorts">Shorts</button>
+          <button class="cat-btn" data-cat="T-Shirts">T-Shirts</button>
+        </div>
+      </aside>
+
+      <section id="prodottiUomo" class="prodotti-container"></section>
+    </div>
   </main>
 
   <footer></footer>
 
   <script src="https://js.stripe.com/v3/"></script>
   <script defer src="/js/common.js"></script>
+
+  <script>
+    (() => {
+      const containerId = "prodottiUomo";
+      const endpoint    = "uomo";
+
+      const $search = document.getElementById("searchUomo");
+      const $catBox = document.getElementById("catListUomo");
+      const $grid   = document.getElementById(containerId);
+
+      const norm = (s="") => s.toString().toLowerCase()
+        .normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+
+      function renderCards(prodotti){
+        $grid.innerHTML="";
+        if(!prodotti.length){ $grid.innerHTML="<p>Keine Produkte gefunden.</p>"; return;}
+        prodotti.forEach(p=>{
+          const pid=p._id||p.id, prezzo=Number(p.prezzo)||0;
+          const taglie=Array.isArray(p.taglie)?p.taglie:(p.taglie?String(p.taglie).split(",").map(s=>s.trim()):[]);
+          const card=document.createElement("div");
+          card.className="card";
+          card.innerHTML=`
+            <img src="${p.immagine}" alt="${p.nome}" class="prodotto-link" style="cursor:pointer">
+            <h3>${p.nome}</h3>
+            <p class="prezzo">€ ${prezzo.toFixed(2)}</p>
+            <select id="taglia-${pid}">
+              <option value="">Größe wählen</option>
+              ${taglie.map(t=>`<option value="${t}">${t}</option>`).join("")}
+            </select>
+            <div class="card-buttons">
+              <button class="wishlist-btn">❤️</button>
+              <button class="cart-btn">🛒</button>
+            </div>`;
+          $grid.appendChild(card);
+        });
+      }
+
+      async function fetchAndRender(cat="Alle", term=""){
+        const r=await fetch(`/api/${endpoint}`);
+        let prodotti=await r.json();
+        if(cat!=="Alle") prodotti=prodotti.filter(p=>(p.categoria||"")===cat);
+        if(term) prodotti=prodotti.filter(p=>norm(p.nome||"").includes(norm(term)));
+        renderCards(prodotti);
+      }
+
+      $catBox.addEventListener("click",e=>{
+        const btn=e.target.closest(".cat-btn"); if(!btn) return;
+        $catBox.querySelectorAll(".cat-btn").forEach(b=>b.classList.remove("active"));
+        btn.classList.add("active");
+        fetchAndRender(btn.dataset.cat,$search.value);
+      });
+
+      $search.addEventListener("input",e=>{
+        const term=e.target.value;
+        const activeCat=$catBox.querySelector(".cat-btn.active").dataset.cat||"Alle";
+        fetchAndRender(activeCat,term);
+      });
+
+      fetchAndRender("Alle","");
+    })();
+  </script>
 </body>
 </html>
